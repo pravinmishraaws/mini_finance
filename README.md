@@ -1,265 +1,108 @@
+# Mini Finance
 
-## **[Mini Finance Project](https://www.tooplate.com/live/2135_mini_finance) - CloudAdvisory Onboarding Task**
+**Mini Finance** is a **personal finance dashboard** built as a **static website** with HTML, CSS and JavaScript. There is no backend and no database, which makes it a good first project for practising Git workflows and for deploying a website on a Linux server, in the cloud and through a CI/CD pipeline.
 
-“This PR adds a new section to the README explaining the project's purpose in the context of this GitHub assignment.”
-This project is part of My Udemy Course [Git & GitHub for Absolute Beginners with Project](https://www.udemy.com/course/git-and-github-for-beginners-start-coding-collaboratively/?referralCode=2D07E24EAB31E15FC5A4)
+It is used as a hands-on project in Pravin Mishra's courses, including **DevOps for Beginners: Docker, K8s, AWS & Azure + 4 Projects**.
 
-
-This project is part of My Udemy Course. This project demonstrates GIT operations like clone, pull, push, PR-a hands-on Mini-Finance tool. [Git & GitHub for Absolute Beginners with Project](https://www.udemy.com/course/git-and-github-for-beginners-start-coding-collaboratively/?referralCode=2D07E24EAB31E15FC5A4)
-
-
-
-You have just joined CloudAdvisory as a new developer. Your first assignment is to contribute to the **Mini Finance Project**, a **personal finance dashboard** designed for tracking **transactions, expenses, and user profiles**.
+The design is based on the free [Mini Finance template by Tooplate](https://www.tooplate.com/live/2135_mini_finance) (see `ABOUT THIS TEMPLATE.txt`).
 
 ---
 
-## **🎯 Project Overview: What is Mini Finance?**
+## 🎯 What is inside
 
-The **[Mini Finance](https://www.tooplate.com/live/2135_mini_finance)** project is a **static website** that helps users manage their financial data. The key sections include:
-
-✅ **Dashboard Overview** – Displays account balance, transactions, and financial insights.  
-✅ **Profile Page** – Stores user details like name, email, and contact information.  
-✅ **My Wallet** – Allows users to manage payment methods.  
-✅ **Settings & Help Center** – Enables users to update preferences and seek assistance.
-
-## About This Project
-This project demonstrates Git operations like clone, pull, push, and PR — a hands-on Mini-Finance tool.
-
-## About This Project
-This project demonstrates Git operations like clone, pull, push, and PR — a hands-on Mini-Finance tool.
+| Page | File |
+|---|---|
+| **Dashboard** — account balance, transactions and insights | `index.html` |
+| **Profile** — name, email and contact details | `profile.html` |
+| **My Wallet** — payment methods | `wallet.html` |
+| **Transaction details** | `transation-detail.html` |
+| **Settings** | `setting.html` |
+| **Help Center** | `help-center.html` |
 
 ---
 
-## **📌 What You Will Learn?**  
-By working on this project, you will practice **Git & GitHub in real-world workflows**, including:  das
+## ▶️ Run it locally
 
-
-🔹 **Cloning a Repository** – Work with remote repositories on GitHub.  
-🔹 **Branching in Git** – Create and switch between feature branches.  
-🔹 **Staging & Committing Changes** – Track modifications properly.  
-🔹 **Pushing Changes to GitHub** – Synchronize your work with the remote repository.  
-🔹 **Submitting a Pull Request (PR)** – Collaborate using industry best practices.
+Open `index.html` in your browser. A static site needs nothing else.
 
 ---
 
-## **🛠️ Your First Task: Personalizing the Profile Page**
+## 🚀 Deploy it on Ubuntu with Nginx
 
-Your first **development task** is to update the **Profile Page** by modifying user details.
-
-### **Step 1: Clone the Mini Finance Repository**
-
-1️⃣ Open **Git Bash** or your terminal.  
-
-2️⃣ Navigate to your project folder: 
-
-This project demonstrates Git operations like clone, pull, push, PR—a hands-on Mini-Finance tool.”
-
-
-```sh
-cd path/to/your/projects
+```bash
+sudo apt update
+sudo apt install -y nginx git
+git clone https://github.com/pravinmishraaws/mini_finance.git
+sudo cp -r mini_finance/* /var/www/html/
 ```
 
-3️⃣ Clone the Mini Finance project:
+Open `http://<public-ip>` in your browser. If it does not load, check that the server's firewall or security group allows HTTP (port 80).
+
+---
+
+## 🛠️ Practice task: your first pull request
+
+This task practises the everyday Git and GitHub workflow: clone, branch, commit, push and open a pull request.
+
+### Step 1: Clone the repository
 
 ```sh
 git clone https://github.com/pravinmishraaws/mini_finance.git
-```
-
-4️⃣ Navigate into the project directory:
-
-```sh
 cd mini_finance
 ```
 
----
+### Step 2: Create a feature branch
 
-### **Step 2: Create a Feature Branch**
-
-To follow best practices, always **create a new feature branch** before making changes.
-
-1️⃣ Create a branch named after yourself (e.g., `feature-john-doe`):
+Always create a new branch before you make changes. Name it after yourself:
 
 ```sh
 git checkout -b feature-your-name
-```
-
-Example:
-
-```sh
-git checkout -b feature-alex-smith
-```
-
-2️⃣ Verify that you are on the new branch:
-
-```sh
 git branch
 ```
 
-✅ **Expected Output:** You should see `feature-your-name` highlighted.
+✅ **Expected:** `feature-your-name` is highlighted.
 
----
+### Step 3: Update the Profile page
 
-### **Step 3: Modify the Profile Page**
+1. Open the project in **VS Code** (or any editor).
+2. Open `profile.html`.
+3. Update the **name, email and contact details** with your own. Do not use confidential data.
+4. Keep the format and styling as they are.
+5. (Bonus) Add a field such as **"Hobbies"** or **"LinkedIn Profile"**.
 
-1️⃣ Open the project folder in **VS Code (or any editor)**.  
-2️⃣ Locate the **Profile Page file** (`profile.html`).  
-3️⃣ Update the **Name, Email, and Contact Details** with your own **(avoid confidential data)**.  
-4️⃣ Keep the **format and styling** intact.  
-5️⃣ (Bonus) **Add an extra field** like **"Hobbies" or "LinkedIn Profile"** for personalization.
-
----
-
-### **Step 4: Stage & Commit Your Changes**
-
-1️⃣ Check the status of modified files:
+### Step 4: Stage and commit
 
 ```sh
 git status
-```
-
-2️⃣ Stage the changes:
-
-```sh
 git add profile.html
+git commit -m "Update profile page with my details"
 ```
 
-3️⃣ Commit the changes with a meaningful message:
-
-```sh
-git commit -m "Updated profile page with my details"
-```
-
----
-
-### **Step 5: Push Changes to GitHub**
-
-1️⃣ Push your changes to your feature branch:
+### Step 5: Push your branch
 
 ```sh
 git push origin feature-your-name
 ```
 
-Example:
+### Step 6: Open a pull request
 
-```sh
-git push origin feature-alex-smith
-```
-
----
-
-### **Step 6: Create a Pull Request (PR)**
-
-1️⃣ Go to the **GitHub repository**:  
-👉 [Mini Finance GitHub Repository](https://github.com/pravinmishraaws/mini_finance)  
-2️⃣ Click **"Compare & Pull Request"**.  
-3️⃣ Add a meaningful **title & description**:
-
-**Title:** `Updated Profile Page - Your Name`  
-**Description:**
-
-- Added my name, email, and contact details.
-- Ensured that the formatting remained unchanged.
-- (Optional) Added a new "Hobbies" section.
-
-4️⃣ Click **"Create Pull Request"**.
-
-🚀 **Now your PR is ready for review!** Our team will check your changes, provide feedback, and merge them if everything looks good.
-
-
-This project demonstrates Git operations like clone, pull, push, Pull Request (PR),a hands-on Mini-Finance tool.
----
-
-## **📢 Bonus Challenge**
-
-- Add **a profile picture** section in the Profile Page.
-- Update the **styling** slightly to improve readability.
-- Research and use **Git Rebase** instead of `git merge` (advanced).
+1. Open [the repository on GitHub](https://github.com/pravinmishraaws/mini_finance).
+2. Click **Compare & pull request**.
+3. Add a clear title and description, for example:
+   - **Title:** `Update profile page - Your Name`
+   - **Description:** what you changed, and that the formatting is unchanged.
+4. Click **Create pull request**.
 
 ---
 
-### **📢 Final Step: Showcase Your Achievement on LinkedIn!**
+## 📢 Bonus challenges
 
-🎉 **Congratulations!** You've successfully completed the **Mini Finance Project** and submitted your **Pull Request (PR)** to the CloudAdvisory GitHub repository. Now, it's time to showcase your achievement!
-
----
-
-### **📜 Step 1: Download Your Course Completion Certificate**
-
-1️⃣ Once you complete the course, **download your Udemy Course Completion Certificate**.  
-2️⃣ Save it as a **PDF or Image file**.
+- Add a profile picture section to the Profile page.
+- Improve the styling slightly for readability.
+- Learn `git rebase` and compare it with `git merge`.
 
 ---
 
-### **🚀 Step 2: Post Your Achievement on LinkedIn**
+## 🏆 Show your work
 
-To build your credibility as a developer and showcase your **real-world Git & GitHub experience**, share your achievement on **LinkedIn**!
-
-📌 **Your LinkedIn post should include:**  
-✅ A brief **summary of your learning experience** in the course.  
-✅ What you learned from working on the **Mini Finance Project**.  
-✅ A mention that you **successfully submitted a Pull Request (PR)**.  
-✅ A **screenshot of your PR merged in GitHub**.  
-✅ Your **Udemy Course Completion Certificate**.  
-✅ Tag **@Pravin Mishra** in your post so that we can review and engage with it.
-
-👉 **Example LinkedIn Post Format:**
-
----
-
-**I just completed the ‘Git & GitHub Pro for AWS’ course and successfully contributed to a real-world GitHub project!** 🎉
-
-As part of the course, I worked on the **Mini Finance Project**, where I:  
-🔹 Cloned a remote repository and set up Git.  
-🔹 Created and managed branches.  
-🔹 Made meaningful contributions to the Profile Page.  
-🔹 Submitted a **Pull Request (PR)** following industry best practices.
-
-🚀 **Key Takeaways:**
-
-- Learned how to collaborate using **Git & GitHub workflows**.
-- Understood the importance of **branches, commits, and PRs**.
-- Practiced **real-world version control** in a structured project.
-
-🔗 Here’s my **Pull Request (PR)**: [GitHub PR Link]  
-My **Udemy Course Completion Certificate**: [Attach Screenshot]
-
-A big thank you to **@[Pravin Mishra](https://www.linkedin.com/in/pravin-mishra-aws-trainer/)** for designing this practical course! Looking forward to applying these skills in my projects.
-
-#Git #GitHub #CloudAdvisory #DevOps #Learning #VersionControl
-
----
-
-### **📢 Why Should You Post on LinkedIn?**
-
-- **Build credibility** as a developer.
-- **Showcase your Git & GitHub skills** to recruiters & peers.
-- **Engage with industry professionals** and expand your network.
-- **Get recognized by your instructors** for your hard work.
-
----
-
-### **📩 Step 3: Get Feedback & Recognition**
-
-Once you've made your LinkedIn post:  
-1️⃣ **Tag @Pravin Mishra** so we can review and interact with your post.  
-2️⃣ **Comment your LinkedIn post link** under the course discussion forum to inspire others.  
-3️⃣ We will **feature top contributions** and give personalized feedback!
-
-🚀 **This is your opportunity to stand out in the DevOps & Cloud community.**
-
----
-
-
-### **🎯 Final Thought**
-
-💡 **Learning is great, but showcasing your skills is even better!** By sharing your achievement, you're taking a **big step towards building your professional reputation** in the industry.
-
-See you in the **LinkedIn network!** 🎉
-
-
-Note: Minor update for GitHub assignment.
-=======
-
-This project demonstrates Git operations like clone, pull, push, and creating a Pull Request—a hands-on Mini-Finance tool.
-
-
+Add a screenshot of your merged pull request, or of the site running on your server, to your own GitHub portfolio, with a short README: what you did, the steps, and what you learned.
